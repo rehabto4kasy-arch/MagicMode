@@ -15,7 +15,7 @@ jobs:
         with:
           gradle-version: 8.8
       - name: Unpack project
-        run: unzip -q ./*.zip
+        run: unzip -oq "$(ls *.zip | sort -V | tail -1)"
       - name: Build
         working-directory: simplemagic
         run: gradle build --no-daemon
